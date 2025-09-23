@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>84 Ghats of Varanasi - Sacred Audio Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sacred-blue': '#667eea',
+                        'sacred-purple': '#764ba2',
+                        'sacred-coral': '#ff6b6b',
+                        'sacred-turquoise': '#4ecdc4',
+                        'sacred-gold': '#ffd700',
+                        'sacred-saffron': '#ff9500',
+                        'dark-slate': '#2c3e50'
+                    },
+                    fontFamily: {
+                        'noto': ['Noto Sans', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    backdropBlur: {
+                        'glass': '20px'
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .sacred-pattern {
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 107, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(78, 205, 196, 0.2) 0%, transparent 50%);
+        }
+        
+        .audio-waveform {
+            display: flex;
+            align-items: end;
+            height: 40px;
+            gap: 2px;
+        }
+        
+        .wave-bar {
+            width: 3px;
+            background: linear-gradient(to top, #4ecdc4, #667eea);
+            border-radius: 2px;
+            animation: wave 1.5s ease-in-out infinite;
+        }
+        
+        .wave-bar:nth-child(1) { animation-delay: 0s; height: 20%; }
+        .wave-bar:nth-child(2) { animation-delay: 0.1s; height: 60%; }
+        .wave-bar:nth-child(3) { animation-delay: 0.2s; height: 40%; }
+        .wave-bar:nth-child(4) { animation-delay: 0.3s; height: 80%; }
+        .wave-bar:nth-child(5) { animation-delay: 0.4s; height: 30%; }
+        .wave-bar:nth-child(6) { animation-delay: 0.5s; height: 70%; }
+        .wave-bar:nth-child(7) { animation-delay: 0.6s; height: 50%; }
+        .wave-bar:nth-child(8) { animation-delay: 0.7s; height: 90%; }
+        
+        @keyframes wave {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.3); }
+        }
+        
+        .floating-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 50;
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(102, 126, 234, 0.8); }
+        }
+        
+        .glow-effect {
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        .map-container {
+            position: relative;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .ghat-marker {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #ffd700;
+            border: 2px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .ghat-marker:hover {
+            transform: scale(1.5);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+        }
+        
+        .ghat-marker.active {
+            background: #ff6b6b;
+            transform: scale(1.3);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 107, 107, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0); }
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-ring-circle {
+            stroke-dasharray: 251;
+            stroke-dashoffset: 251;
+            transition: stroke-dashoffset 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-inter bg-gradient-to-br from-sacred-blue via-sacred-purple to-indigo-900 min-h-screen sacred-pattern">
+    
+    <!-- @COMPONENT: PWA Install Banner -->
+    <div id="pwaInstallBanner" class="fixed top-0 left-0 right-0 bg-sacred-gold text-dark-slate p-3 text-center z-50 transform -translate-y-full transition-transform duration-300" data-mock="true">
+        <div class="flex items-center justify-between max-w-md mx-auto">
+            <span class="text-sm font-medium">Install as App for Better Experience</span>
+            <div class="flex gap-2">
+                <button id="installApp" class="bg-dark-slate text-white px-3 py-1 rounded text-xs">Install</button>
+                <button id="dismissBanner" class="text-dark-slate px-2 py-1 text-xs">✕</button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: PWA Install Banner -->
+    
+    <!-- @COMPONENT: Main Container -->
+    <div class="container mx-auto px-4 py-6 max-w-7xl">
+        
+        <!-- @COMPONENT: Header Section -->
+        <header class="glass-effect rounded-3xl p-8 mb-8 text-center">
+            <div class="flex items-center justify-center mb-4">
+                <div class="text-6xl text-sacred-gold mr-4">🕉️</div>
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-bold text-white mb-2">
+                        84 Ghats of Varanasi
+                    </h1>
+                    <p class="text-blue-100 text-lg font-noto">
+                        Sacred Audio Journey | भारत की आध्यात्मिक राजधानी
+                    </p>
+                </div>
+            </div>
+            <div class="text-yellow-200 text-sm">
+                Department of Tourism, Government of Uttar Pradesh
+            </div>
+        </header>
+        <!-- @END_COMPONENT: Header Section -->
+        
+        <!-- @COMPONENT: Status Bar -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <div id="networkStatus" class="glass-effect rounded-xl p-4 text-center">
+                <div class="flex items-center justify-center mb-2">
+                    <i class="fas fa-wifi text-2xl text-green-400"></i>
+                </div>
+                <div class="text-white font-medium">Online</div>
+                <div class="text-blue-200 text-sm">All features available</div>
+            </div>
+            
+            <div id="gpsStatus" class="glass-effect rounded-xl p-4 text-center">
+                <div class="flex items-center justify-center mb-2">
+                    <i class="fas fa-map-marker-alt text-2xl text-sacred-coral"></i>
+                </div>
+                <div class="text-white font-medium" data-bind="gps.status">Locating...</div>
+                <div class="text-blue-200 text-sm">GPS Accuracy: <span data-bind="gps.accuracy">--</span>m</div>
+            </div>
+            
+            <div class="glass-effect rounded-xl p-4 text-center">
+                <div class="flex items-center justify-center mb-2">
+                    <i class="fas fa-headphones text-2xl text-sacred-turquoise"></i>
+                </div>
+                <div class="text-white font-medium">Audio Ready</div>
+                <div class="text-blue-200 text-sm">Cached: <span data-bind="audio.cachedCount">42</span>/84 ghats</div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: Status Bar -->
+        
+        <!-- @COMPONENT: Control Panel -->
+        <div class="glass-effect rounded-3xl p-6 mb-8">
+            <h2 class="text-xl font-semibold text-white mb-6 flex items-center">
+                <i class="fas fa-cog mr-3 text-sacred-gold"></i>
+                Audio Guide Settings
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <label class="block text-blue-200 font-medium mb-2">
+                        <i class="fas fa-language mr-2"></i>Language / भाषा
+                    </label>
+                    <select id="languageSelect" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-sacred-turquoise focus:border-transparent">
+                        <option value="hindi">🇮🇳 हिन्दी (Hindi)</option>
+                        <option value="english">🇬🇧 English</option>
+                        <option value="marathi">🇮🇳 मराठी (Marathi)</option>
+                        <option value="tamil">🇮🇳 தமிழ் (Tamil)</option>
+                        <option value="telugu">🇮🇳 తెలుగు (Telugu)</option>
+                        <option value="gujarati">🇮🇳 ગુજરાતી (Gujarati)</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-blue-200 font-medium mb-2">
+                        <i class="fas fa-route mr-2"></i>Tour Mode
+                    </label>
+                    <select id="tourMode" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-sacred-turquoise focus:border-transparent">
+                        <option value="auto">🤖 Auto GPS Trigger</option>
+                        <option value="manual">👆 Manual Selection</option>
+                        <option value="guided">🗺️ Guided Tour</option>
+                        <option value="custom">⭐ Custom Route</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-blue-200 font-medium mb-2">
+                        <i class="fas fa-clock mr-2"></i>Auto-play Distance
+                    </label>
+                    <select id="proximityRange" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-sacred-turquoise focus:border-transparent">
+                        <option value="25">25 meters</option>
+                        <option value="50" selected>50 meters</option>
+                        <option value="100">100 meters</option>
+                        <option value="200">200 meters</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap gap-4 mt-6">
+                <button id="downloadOffline" class="flex items-center bg-gradient-to-r from-sacred-turquoise to-blue-500 hover:from-blue-500 hover:to-sacred-turquoise px-6 py-3 rounded-xl text-white font-medium transition-all duration-300 hover:scale-105">
+                    <i class="fas fa-download mr-2"></i>
+                    Download for Offline
+                </button>
+                <button id="resetProgress" class="flex items-center bg-gradient-to-r from-gray-600 to-gray-700 hover:from-gray-700 hover:to-gray-600 px-6 py-3 rounded-xl text-white font-medium transition-all duration-300 hover:scale-105">
+                    <i class="fas fa-redo mr-2"></i>
+                    Reset Progress
+                </button>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: Control Panel -->
+        
+        <!-- @COMPONENT: Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            
+            <!-- @COMPONENT: Interactive Map -->
+            <div class="glass-effect rounded-3xl p-6">
+                <h2 class="text-xl font-semibold text-white mb-6 flex items-center">
+                    <i class="fas fa-map mr-3 text-sacred-gold"></i>
+                    Sacred Ghat Map
+                </h2>
+                
+                <div class="map-container h-96 relative mb-4">
+                    <!-- River Ganges representation -->
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <!-- Beautiful view of Varanasi ghats along the Ganges -->
+                        <img src="https://pixabay.com/get/g1d4f24e5cf1cd5f0b63ffdadac3adda969f285e72659dce283ce5b4db1eb9f155dab94fc3e8d01d8d0452c51740911071a3ebf89fcd02cce9ce65254daf5a422_1280.jpg" alt="Varanasi Ghats along River Ganges" class="w-full h-full object-cover opacity-60" />
+                    </div>
+                    
+                    <!-- Interactive ghat markers -->
+                    <div class="ghat-marker" style="top: 20%; left: 15%;" data-ghat="dashashwamedh" title="Dashashwamedh Ghat"></div>
+                    <div class="ghat-marker active" style="top: 25%; left: 25%;" data-ghat="manikarnika" title="Manikarnika Ghat"></div>
+                    <div class="ghat-marker" style="top: 30%; left: 35%;" data-ghat="assi" title="Assi Ghat"></div>
+                    <div class="ghat-marker" style="top: 35%; left: 45%;" data-ghat="harishchandra" title="Harishchandra Ghat"></div>
+                    <div class="ghat-marker" style="top: 40%; left: 55%;" data-ghat="darbhanga" title="Darbhanga Ghat"></div>
+                    <div class="ghat-marker" style="top: 45%; left: 65%;" data-ghat="rajendra-prasad" title="Rajendra Prasad Ghat"></div>
+                    <div class="ghat-marker" style="top: 50%; left: 75%;" data-ghat="tulsi" title="Tulsi Ghat"></div>
+                    <div class="ghat-marker" style="top: 55%; left: 85%;" data-ghat="shivala" title="Shivala Ghat"></div>
+                    
+                    <!-- Map overlay with basic controls -->
+                    <div class="absolute top-4 right-4 flex flex-col gap-2">
+                        <button class="bg-white/20 backdrop-blur-md border border-white/30 rounded-lg p-2 text-white hover:bg-white/30 transition-all">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <button class="bg-white/20 backdrop-blur-md border border-white/30 rounded-lg p-2 text-white hover:bg-white/30 transition-all">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <button class="bg-white/20 backdrop-blur-md border border-white/30 rounded-lg p-2 text-white hover:bg-white/30 transition-all">
+                            <i class="fas fa-crosshairs"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Current location indicator -->
+                    <div class="absolute bottom-4 left-4 flex items-center gap-2 bg-white/20 backdrop-blur-md border border-white/30 rounded-lg px-3 py-2 text-white">
+                        <div class="w-3 h-3 bg-blue-400 rounded-full animate-pulse"></div>
+                        <span class="text-sm">Your Location</span>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white/10 rounded-xl p-4 text-center">
+                        <div class="text-2xl font-bold text-sacred-gold" data-bind="stats.visited">12</div>
+                        <div class="text-blue-200 text-sm">Ghats Visited</div>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-4 text-center">
+                        <div class="text-2xl font-bold text-sacred-coral" data-bind="stats.remaining">72</div>
+                        <div class="text-blue-200 text-sm">Remaining</div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: Interactive Map -->
+            
+            <!-- @COMPONENT: Audio Player -->
+            <div class="glass-effect rounded-3xl p-6">
+                <h2 class="text-xl font-semibold text-white mb-6 flex items-center">
+                    <i class="fas fa-music mr-3 text-sacred-gold"></i>
+                    Audio Guide Player
+                </h2>
+                
+                <!-- Current Ghat Info -->
+                <div class="bg-gradient-to-r from-sacred-coral to-sacred-saffron rounded-2xl p-6 mb-6 text-white">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold" data-bind="currentGhat.name">Manikarnika Ghat</h3>
+                            <p class="text-white/80" data-bind="currentGhat.subtitle">मणिकर्णिका घाट</p>
+                        </div>
+                        <div class="relative w-16 h-16">
+                            <svg class="progress-ring w-16 h-16" viewBox="0 0 84 84">
+                                <circle class="stroke-white/30" stroke-width="4" fill="transparent" r="40" cx="42" cy="42"/>
+                                <circle class="progress-ring-circle stroke-white" stroke-width="4" fill="transparent" r="40" cx="42" cy="42" style="stroke-dashoffset: 188;"/>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-white text-xs font-bold">25%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-white/90 text-sm line-clamp-3" data-bind="currentGhat.description">
+                        One of the oldest and most sacred ghats in Varanasi, known as the primary cremation ground. 
+                        According to Hindu mythology, those who are cremated here attain moksha...
+                    </p>
+                </div>
+                
+                <!-- Audio Waveform Visualization -->
+                <div class="bg-white/10 rounded-xl p-4 mb-4 flex items-center justify-center">
+                    <div class="audio-waveform">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                </div>
+                
+                <!-- Audio Controls -->
+                <div class="flex items-center justify-center gap-4 mb-6">
+                    <button id="previousGhat" class="bg-white/20 hover:bg-white/30 rounded-full p-3 text-white transition-all duration-300 hover:scale-110">
+                        <i class="fas fa-step-backward text-lg"></i>
+                    </button>
+                    <button id="rewind" class="bg-white/20 hover:bg-white/30 rounded-full p-3 text-white transition-all duration-300 hover:scale-110">
+                        <i class="fas fa-backward text-lg"></i>
+                    </button>
+                    <button id="playPause" class="bg-gradient-to-r from-sacred-turquoise to-blue-500 hover:from-blue-500 hover:to-sacred-turquoise rounded-full p-4 text-white transition-all duration-300 hover:scale-110 glow-effect">
+                        <i class="fas fa-play text-2xl"></i>
+                    </button>
+                    <button id="fastForward" class="bg-white/20 hover:bg-white/30 rounded-full p-3 text-white transition-all duration-300 hover:scale-110">
+                        <i class="fas fa-forward text-lg"></i>
+                    </button>
+                    <button id="nextGhat" class="bg-white/20 hover:bg-white/30 rounded-full p-3 text-white transition-all duration-300 hover:scale-110">
+                        <i class="fas fa-step-forward text-lg"></i>
+                    </button>
+                </div>
+                
+                <!-- Progress Bar -->
+                <div class="mb-4">
+                    <div class="flex justify-between text-blue-200 text-sm mb-2">
+                        <span data-bind="audio.currentTime">2:34</span>
+                        <span data-bind="audio.duration">8:45</span>
+                    </div>
+                    <div class="bg-white/20 rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r from-sacred-turquoise to-sacred-coral h-full rounded-full transition-all duration-300" style="width: 30%;"></div>
+                    </div>
+                </div>
+                
+                <!-- Volume and Speed Controls -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-volume-up text-blue-200"></i>
+                        <input type="range" min="0" max="100" value="80" class="flex-1 h-2 bg-white/20 rounded-lg appearance-none">
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-tachometer-alt text-blue-200"></i>
+                        <select class="bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-sacred-turquoise">
+                            <option value="0.5">0.5x</option>
+                            <option value="0.75">0.75x</option>
+                            <option value="1" selected>1x</option>
+                            <option value="1.25">1.25x</option>
+                            <option value="1.5">1.5x</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: Audio Player -->
+            
+        </div>
+        <!-- @END_COMPONENT: Main Content Grid -->
+        
+        <!-- @COMPONENT: Ghat Browser -->
+        <div class="glass-effect rounded-3xl p-6 mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-semibold text-white flex items-center">
+                    <i class="fas fa-list mr-3 text-sacred-gold"></i>
+                    Browse All 84 Ghats
+                </h2>
+                <div class="flex gap-2">
+                    <button class="bg-white/20 hover:bg-white/30 rounded-lg px-4 py-2 text-white text-sm transition-all">
+                        <i class="fas fa-filter mr-2"></i>Filter
+                    </button>
+                    <button class="bg-white/20 hover:bg-white/30 rounded-lg px-4 py-2 text-white text-sm transition-all">
+                        <i class="fas fa-search mr-2"></i>Search
+                    </button>
+                </div>
+            </div>
+            
+            <!-- @MAP: ghats.map(ghat => ( -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-h-96 overflow-y-auto pr-2">
+                <div class="bg-gradient-to-br from-sacred-blue to-sacred-purple rounded-xl p-4 cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg border-2 border-sacred-gold">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-white font-semibold text-sm">Dashashwamedh</h3>
+                        <i class="fas fa-star text-sacred-gold"></i>
+                    </div>
+                    <p class="text-blue-200 text-xs mb-2">Main Ghat</p>
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                        <span class="text-blue-200 text-xs">Visited</span>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-sacred-coral to-sacred-saffron rounded-xl p-4 cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-white font-semibold text-sm">Manikarnika</h3>
+                        <i class="fas fa-fire text-white"></i>
+                    </div>
+                    <p class="text-orange-100 text-xs mb-2">Cremation Ghat</p>
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></div>
+                        <span class="text-orange-100 text-xs">Playing</span>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-sacred-turquoise to-blue-500 rounded-xl p-4 cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-white font-semibold text-sm">Assi Ghat</h3>
+                        <i class="fas fa-sun text-sacred-gold"></i>
+                    </div>
+                    <p class="text-blue-100 text-xs mb-2">Southern Ghat</p>
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 bg-gray-400 rounded-full"></div>
+                        <span class="text-blue-100 text-xs">Not Visited</span>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-purple-600 to-indigo-600 rounded-xl p-4 cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-white font-semibold text-sm">Harishchandra</h3>
+                        <i class="fas fa-moon text-blue-200"></i>
+                    </div>
+                    <p class="text-purple-200 text-xs mb-2">Ancient Ghat</p>
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 bg-gray-400 rounded-full"></div>
+                        <span class="text-purple-200 text-xs">Not Visited</span>
+                    </div>
+                </div>
+                
+                <!-- More ghat cards would be dynamically generated -->
+                <div class="bg-gradient-to-br from-green-500 to-teal-600 rounded-xl p-4 cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-white font-semibold text-sm">Darbhanga</h3>
+                        <i class="fas fa-leaf text-green-200"></i>
+                    </div>
+                    <p class="text-green-100 text-xs mb-2">Royal Ghat</p>
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 bg-gray-400 rounded-full"></div>
+                        <span class="text-green-100 text-xs">Not Visited</span>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-red-500 to-pink-600 rounded-xl p-4 cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-white font-semibold text-sm">Tulsi Ghat</h3>
+                        <i class="fas fa-heart text-pink-200"></i>
+                    </div>
+                    <p class="text-pink-100 text-xs mb-2">Sacred Ghat</p>
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 bg-gray-400 rounded-full"></div>
+                        <span class="text-pink-100 text-xs">Not Visited</span>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-yellow-500 to-orange-600 rounded-xl p-4 cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-white font-semibold text-sm">Shivala</h3>
+                        <i class="fas fa-praying-hands text-yellow-200"></i>
+                    </div>
+                    <p class="text-yellow-100 text-xs mb-2">Temple Ghat</p>
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 bg-gray-400 rounded-full"></div>
+                        <span class="text-yellow-100 text-xs">Not Visited</span>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl p-4 cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-white font-semibold text-sm">Rajendra Prasad</h3>
+                        <i class="fas fa-flag text-indigo-200"></i>
+                    </div>
+                    <p class="text-indigo-100 text-xs mb-2">Modern Ghat</p>
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 bg-gray-400 rounded-full"></div>
+                        <span class="text-indigo-100 text-xs">Not Visited</span>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_MAP -->
+        </div>
+        <!-- @END_COMPONENT: Ghat Browser -->
+        
+        <!-- @COMPONENT: Features & Analytics Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            
+            <!-- @COMPONENT: Journey Analytics -->
+            <div class="glass-effect rounded-3xl p-6">
+                <h2 class="text-xl font-semibold text-white mb-6 flex items-center">
+                    <i class="fas fa-chart-line mr-3 text-sacred-gold"></i>
+                    Journey Analytics
+                </h2>
+                
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="bg-gradient-to-br from-sacred-coral to-red-500 rounded-xl p-4 text-white text-center">
+                        <div class="text-3xl font-bold mb-2" data-bind="analytics.totalTime">2h 34m</div>
+                        <div class="text-red-100 text-sm">Total Listen Time</div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-sacred-turquoise to-teal-500 rounded-xl p-4 text-white text-center">
+                        <div class="text-3xl font-bold mb-2" data-bind="analytics.distance">3.2 km</div>
+                        <div class="text-teal-100 text-sm">Distance Walked</div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-sacred-gold to-yellow-500 rounded-xl p-4 text-white text-center">
+                        <div class="text-3xl font-bold mb-2" data-bind="analytics.sessions">7</div>
+                        <div class="text-yellow-100 text-sm">Sessions</div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-sacred-purple to-indigo-500 rounded-xl p-4 text-white text-center">
+                        <div class="text-3xl font-bold mb-2" data-bind="analytics.progress">14%</div>
+                        <div class="text-indigo-100 text-sm">Journey Progress</div>
+                    </div>
+                </div>
+                
+                <!-- Progress visualization -->
+                <div class="bg-white/10 rounded-xl p-4">
+                    <h3 class="text-white font-medium mb-3">Weekly Progress</h3>
+                    <div class="flex items-end justify-between h-20 gap-2">
+                        <div class="bg-sacred-coral flex-1 rounded-t" style="height: 40%;"></div>
+                        <div class="bg-sacred-turquoise flex-1 rounded-t" style="height: 60%;"></div>
+                        <div class="bg-sacred-gold flex-1 rounded-t" style="height: 30%;"></div>
+                        <div class="bg-sacred-purple flex-1 rounded-t" style="height: 80%;"></div>
+                        <div class="bg-sacred-coral flex-1 rounded-t" style="height: 50%;"></div>
+                        <div class="bg-sacred-turquoise flex-1 rounded-t" style="height: 70%;"></div>
+                        <div class="bg-sacred-gold flex-1 rounded-t" style="height: 90%;"></div>
+                    </div>
+                    <div class="flex justify-between text-blue-200 text-xs mt-2">
+                        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: Journey Analytics -->
+            
+            <!-- @COMPONENT: Features Panel -->
+            <div class="glass-effect rounded-3xl p-6">
+                <h2 class="text-xl font-semibold text-white mb-6 flex items-center">
+                    <i class="fas fa-magic mr-3 text-sacred-gold"></i>
+                    Sacred Features
+                </h2>
+                
+                <div class="space-y-4">
+                    <div class="bg-gradient-to-r from-sacred-blue to-sacred-purple rounded-xl p-4 flex items-center">
+                        <div class="bg-white/20 rounded-lg p-3 mr-4">
+                            <i class="fas fa-map-marked-alt text-xl text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-white font-medium">GPS Auto-trigger</h3>
+                            <p class="text-blue-200 text-sm">Audio plays automatically when you approach ghats</p>
+                        </div>
+                        <div class="text-sacred-gold">
+                            <i class="fas fa-check-circle text-xl"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-sacred-coral to-sacred-saffron rounded-xl p-4 flex items-center">
+                        <div class="bg-white/20 rounded-lg p-3 mr-4">
+                            <i class="fas fa-download text-xl text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-white font-medium">Offline Mode</h3>
+                            <p class="text-orange-200 text-sm">Download content for offline spiritual journey</p>
+                        </div>
+                        <div class="text-sacred-gold">
+                            <i class="fas fa-check-circle text-xl"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-sacred-turquoise to-blue-500 rounded-xl p-4 flex items-center">
+                        <div class="bg-white/20 rounded-lg p-3 mr-4">
+                            <i class="fas fa-language text-xl text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-white font-medium">Multi-language</h3>
+                            <p class="text-blue-200 text-sm">Available in 6 Indian languages</p>
+                        </div>
+                        <div class="text-sacred-gold">
+                            <i class="fas fa-check-circle text-xl"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-purple-600 to-indigo-600 rounded-xl p-4 flex items-center">
+                        <div class="bg-white/20 rounded-lg p-3 mr-4">
+                            <i class="fas fa-route text-xl text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-white font-medium">Guided Tours</h3>
+                            <p class="text-purple-200 text-sm">Curated spiritual journey routes</p>
+                        </div>
+                        <div class="text-gray-400">
+                            <i class="fas fa-clock text-xl"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-green-500 to-teal-600 rounded-xl p-4 flex items-center">
+                        <div class="bg-white/20 rounded-lg p-3 mr-4">
+                            <i class="fas fa-heart text-xl text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-white font-medium">Wellness Tracking</h3>
+                            <p class="text-green-200 text-sm">Monitor your spiritual wellness journey</p>
+                        </div>
+                        <div class="text-gray-400">
+                            <i class="fas fa-clock text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: Features Panel -->
+            
+        </div>
+        <!-- @END_COMPONENT: Features & Analytics Grid -->
+        
+        <!-- @COMPONENT: Feedback Section -->
+        <div class="glass-effect rounded-3xl p-6">
+            <h2 class="text-xl font-semibold text-white mb-6 flex items-center">
+                <i class="fas fa-star mr-3 text-sacred-gold"></i>
+                Share Your Sacred Experience
+            </h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div>
+                    <div class="mb-4">
+                        <label class="block text-blue-200 font-medium mb-2">Rate your experience</label>
+                        <div class="flex gap-2">
+                            <i class="fas fa-star text-3xl text-sacred-gold cursor-pointer hover:scale-110 transition-transform" data-rating="1"></i>
+                            <i class="fas fa-star text-3xl text-sacred-gold cursor-pointer hover:scale-110 transition-transform" data-rating="2"></i>
+                            <i class="fas fa-star text-3xl text-sacred-gold cursor-pointer hover:scale-110 transition-transform" data-rating="3"></i>
+                            <i class="fas fa-star text-3xl text-sacred-gold cursor-pointer hover:scale-110 transition-transform" data-rating="4"></i>
+                            <i class="fas fa-star text-3xl text-gray-400 cursor-pointer hover:scale-110 transition-transform" data-rating="5"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-blue-200 font-medium mb-2">Your feedback</label>
+                        <textarea 
+                            class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-blue-300 focus:outline-none focus:ring-2 focus:ring-sacred-turquoise focus:border-transparent resize-none" 
+                            rows="4" 
+                            placeholder="Share your spiritual journey experience..."
+                            data-mock="true">
+                        </textarea>
+                    </div>
+                    
+                    <button class="bg-gradient-to-r from-sacred-gold to-sacred-saffron hover:from-sacred-saffron hover:to-sacred-gold px-6 py-3 rounded-xl text-dark-slate font-medium transition-all duration-300 hover:scale-105">
+                        <i class="fas fa-paper-plane mr-2"></i>
+                        Submit Feedback
+                    </button>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-medium mb-4">Recent Reviews</h3>
+                    <div class="space-y-4 max-h-64 overflow-y-auto">
+                        <div class="bg-white/10 rounded-xl p-4" data-mock="true">
+                            <div class="flex items-center mb-2">
+                                <div class="flex text-sacred-gold mr-2">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                </div>
+                                <span class="text-blue-200 text-sm">Rajesh Kumar</span>
+                            </div>
+                            <p class="text-white text-sm">"Amazing spiritual experience! The audio guide made the visit so much more meaningful."</p>
+                        </div>
+                        
+                        <div class="bg-white/10 rounded-xl p-4" data-mock="true">
+                            <div class="flex items-center mb-2">
+                                <div class="flex text-sacred-gold mr-2">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="far fa-star text-sm"></i>
+                                </div>
+                                <span class="text-blue-200 text-sm">Priya Sharma</span>
+                            </div>
+                            <p class="text-white text-sm">"Perfect for first-time visitors. The GPS feature works flawlessly!"</p>
+                        </div>
+                        
+                        <div class="bg-white/10 rounded-xl p-4" data-mock="true">
+                            <div class="flex items-center mb-2">
+                                <div class="flex text-sacred-gold mr-2">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                </div>
+                                <span class="text-blue-200 text-sm">Michael Johnson</span>
+                            </div>
+                            <p class="text-white text-sm">"Beautifully designed app with rich cultural content. Highly recommended!"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: Feedback Section -->
+        
+    </div>
+    <!-- @END_COMPONENT: Main Container -->
+    
+    <!-- @COMPONENT: Floating Action Button -->
+    <div class="floating-btn">
+        <button id="emergencyContact" class="bg-red-500 hover:bg-red-600 rounded-full p-4 text-white shadow-2xl transition-all duration-300 hover:scale-110">
+            <i class="fas fa-phone text-xl"></i>
+        </button>
+    </div>
+    <!-- @END_COMPONENT: Floating Action Button -->
+    
+    <!-- @COMPONENT: Notification Toast -->
+    <div id="notification" class="fixed top-20 right-4 bg-gradient-to-r from-sacred-turquoise to-blue-500 text-white px-6 py-4 rounded-xl shadow-2xl transform translate-x-full transition-transform duration-300 z-50" data-mock="true">
+        <div class="flex items-center">
+            <i class="fas fa-info-circle mr-3"></i>
+            <span>Welcome to your sacred journey!</span>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Notification Toast -->
+    
+    <script>
+        (function() {
+            // TODO: Implement Geolocation API for GPS functionality
+            // TODO: Implement Web Audio API for audio playback
+            // TODO: Implement Service Workers for offline capabilities
+            // TODO: Implement PWA installation prompt
+            // TODO: Implement local storage for user progress
+            // TODO: Implement audio caching mechanisms
+            
+            // Mock GPS functionality
+            function initializeGPS() {
+                const gpsStatus = document.getElementById('gpsStatus');
+                // Simulate GPS detection
+                setTimeout(() => {
+                    gpsStatus.innerHTML = `
+                        <div class="flex items-center justify-center mb-2">
+                            <i class="fas fa-map-marker-alt text-2xl text-green-400"></i>
+                        </div>
+                        <div class="text-white font-medium">GPS Active</div>
+                        <div class="text-blue-200 text-sm">Accuracy: 5m</div>
+                    `;
+                    gpsStatus.className = 'glass-effect rounded-xl p-4 text-center';
+                }, 2000);
+            }
+            
+            // Mock audio player controls
+            function initializeAudioPlayer() {
+                const playPauseBtn = document.getElementById('playPause');
+                let isPlaying = false;
+                
+                playPauseBtn.addEventListener('click', () => {
+                    isPlaying = !isPlaying;
+                    playPauseBtn.innerHTML = isPlaying 
+                        ? '<i class="fas fa-pause text-2xl"></i>'
+                        : '<i class="fas fa-play text-2xl"></i>';
+                });
+            }
+            
+            // Mock PWA install prompt
+            function initializePWA() {
+                const installBanner = document.getElementById('pwaInstallBanner');
+                const installBtn = document.getElementById('installApp');
+                const dismissBtn = document.getElementById('dismissBanner');
+                
+                // Show install banner after 3 seconds
+                setTimeout(() => {
+                    installBanner.style.transform = 'translateY(0)';
+                }, 3000);
+                
+                installBtn.addEventListener('click', () => {
+                    installBanner.style.transform = 'translateY(-100%)';
+                    // TODO: Implement actual PWA installation
+                });
+                
+                dismissBtn.addEventListener('click', () => {
+                    installBanner.style.transform = 'translateY(-100%)';
+                });
+            }
+            
+            // Mock notification system
+            function showNotification() {
+                const notification = document.getElementById('notification');
+                notification.style.transform = 'translateX(0)';
+                
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(100%)';
+                }, 5000);
+            }
+            
+            // Mock ghat marker interactions
+            function initializeMapMarkers() {
+                const markers = document.querySelectorAll('.ghat-marker');
+                markers.forEach(marker => {
+                    marker.addEventListener('click', () => {
+                        // Remove active class from all markers
+                        markers.forEach(m => m.classList.remove('active'));
+                        // Add active class to clicked marker
+                        marker.classList.add('active');
+                        // TODO: Load corresponding ghat audio content
+                    });
+                });
+            }
+            
+            // Mock rating system
+            function initializeRating() {
+                const stars = document.querySelectorAll('[data-rating]');
+                stars.forEach(star => {
+                    star.addEventListener('click', (e) => {
+                        const rating = parseInt(e.target.dataset.rating);
+                        stars.forEach((s, index) => {
+                            if (index < rating) {
+                                s.className = s.className.replace('text-gray-400', 'text-sacred-gold');
+                                s.className = s.className.replace('far', 'fas');
+                            } else {
+                                s.className = s.className.replace('text-sacred-gold', 'text-gray-400');
+                                s.className = s.className.replace('fas', 'far');
+                            }
+                        });
+                    });
+                });
+            }
+            
+            // Initialize all components
+            document.addEventListener('DOMContentLoaded', () => {
+                initializeGPS();
+                initializeAudioPlayer();
+                initializePWA();
+                initializeMapMarkers();
+                initializeRating();
+                
+                // Show welcome notification
+                setTimeout(showNotification, 1000);
+            });
+        })();
+    </script>
+    
+</body>
+</html>
