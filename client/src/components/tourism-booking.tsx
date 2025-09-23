@@ -99,7 +99,7 @@ export default function TourismBooking({ selectedGhat, ghatName }: TourismBookin
       setLoading(true);
       setError(null);
 
-      const apiKey = import.meta.env.VITE_GEOAPIFY_API_KEY;
+      const apiKey = "f2e2323850aa433d9e4c63faefe9ad35";
       const categories =
         "accommodation.hotel,catering.restaurant,tourism.attraction,tourism.information,public_transport";
       const url = `https://api.geoapify.com/v2/places?categories=${categories}&filter=circle:83.0098553,25.3069623,1000&limit=20&apiKey=${apiKey}`;
