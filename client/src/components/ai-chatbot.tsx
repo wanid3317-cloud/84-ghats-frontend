@@ -44,7 +44,7 @@ export default function AIChatbot({
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const API_URL = "/api/chat";
+const API_BASE = import.meta.env.VITE_API_URL;
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -89,7 +89,7 @@ export default function AIChatbot({
     setIsLoading(true);
 
     try {
-      const response = await apiRequest("POST", API_URL, {
+      const response = await apiRequest("POST", `${API_BASE}/api/chat`, {
         message: inputMessage,
         context: generateContext(),
         currentGhat: currentGhat?.name,

@@ -141,9 +141,8 @@ export default function InteractiveMap({
     return saved ? JSON.parse(saved) : [];
   });
   const [followUser, setFollowUser] = useState(true);
-
   const [visitedCount, setVisitedCount] = useState(visitedGhats.length);
-  const API_BASE = import.meta.env.VITE_API_URL;
+const API_BASE = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
     localStorage.setItem("visitedGhats", JSON.stringify(visitedGhats));

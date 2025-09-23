@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import DarkModeToggle from "@/components/dark-mode-toggle";
 import VoiceSearch from "@/components/voice-search";
-import logo from "../../public/logo-removebg-preview.png"
+import logo from "../assets/logo-removebg-preview.png"
 
 export default function EnhancedHeader() {
   const [currentTime, setCurrentTime] = useState(new Date());
