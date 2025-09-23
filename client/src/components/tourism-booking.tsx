@@ -13,13 +13,49 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import ProgressiveLoader from "@/components/progressive-loader";
-import { Ghat } from "@shared/schema";
+import { GeoJsonObject } from "geojson";
+
+export interface Ghat {
+  id: number;
+  name: string;
+  hindiName: string;
+  description: string;
+  latitude: number;
+  longitude: number;
+  cloudUrl?: string | null;
+  imageUrl?: string | null;
+  category: string;
+  significance?: string | null;
+  timings?: string | null;
+  accessibility?: string | null;
+  nearbyAttractions?: string[] | null;
+  boundary?: GeoJsonObject | null;
+  area?: number | null;
+  location?: string | null;
+  audio_mr?: string | null;
+  audio_en?: string | null;
+  audio_hi?: string | null;
+  audio_gu?: string | null;
+  audio_ta?: string | null;
+  audio_te?: string | null;
+  audio_kn?: string | null;
+  audio_ml?: string | null;
+  audio_or?: string | null;
+  audio_ur?: string | null;
+  audio_fr?: string | null;
+  audio_de?: string | null;
+  audio_es?: string | null;
+  audio_ja?: string | null;
+  audio_ko?: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
 
 interface TourismService {
   id: string;
   name: string;
   type: 'hotel' | 'tour' | 'transport' | 'restaurant' | 'guide';
-  description: string; // Original Geoapify description
+  description: string;
   rating: number;
   price: {
     amount: number;

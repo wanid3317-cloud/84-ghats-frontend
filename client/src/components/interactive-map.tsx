@@ -2,7 +2,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { MapPin, Plus, Minus, Navigation } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import type { Ghat, UserProgress } from "@shared/schema";
+import { GeoJsonObject } from "geojson";
 import { useState, useEffect, useRef } from "react";
 import { MapContainer, TileLayer, Marker, Tooltip, useMap } from "react-leaflet";
 import L from "leaflet";
@@ -31,8 +31,8 @@ const haversineDistance = (lat1: number, lng1: number, lat2: number, lng2: numbe
   const a =
     Math.sin(dLat / 2) ** 2 +
     Math.cos(toRad(lat1)) *
-    Math.cos(toRad(lat2)) *
-    Math.sin(dLng / 2) ** 2;
+      Math.cos(toRad(lat2)) *
+      Math.sin(dLng / 2) ** 2;
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   return R * c;
 };
@@ -101,16 +101,61 @@ function MapUpdater({ center, zoom, followUser }: { center: [number, number]; zo
   return null;
 }
 
-// --- Main Component ---
+export interface Ghat {
+  id: number;
+  name: string;
+  hindiName: string;
+  description: string;
+  latitude: number;
+  longitude: number;
+  cloudUrl?: string | null;
+  imageUrl?: string | null;
+  category: string;
+  significance?: string | null;
+  timings?: string | null;
+  accessibility?: string | null;
+  nearbyAttractions?: string[] | null;
+  boundary?: GeoJsonObject | null;
+  area?: number | null;
+  location?: string | null;
+  audio_mr?: string | null;
+  audio_en?: string | null;
+  audio_hi?: string | null;
+  audio_gu?: string | null;
+  audio_ta?: string | null;
+  audio_te?: string | null;
+  audio_kn?: string | null;
+  audio_ml?: string | null;
+  audio_or?: string | null;
+  audio_ur?: string | null;
+  audio_fr?: string | null;
+  audio_de?: string | null;
+  audio_es?: string | null;
+  audio_ja?: string | null;
+  audio_ko?: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface UserProgress {
+  id: string;
+  userId: string;
+  ghatId: number;
+  visited: boolean;
+  audioCompleted: boolean;
+  visitedAt?: Date | null;
+  listeningTime: number;
+  rating?: number | null;
+  notes?: string | null;
+  sessionId?: string | null;
+  createdAt: Date;
+}
+
 interface InteractiveMapProps {
   selectedGhat: Ghat | null;
   onGhatSelect: (ghat: Ghat) => void;
   manualLocation?: { lat: number; lng: number } | null;
   totalGhats: number;
-  userLocation?: { latitude: number; longitude: number } | null;
-  setShouldGenerateAudio?: React.Dispatch<React.SetStateAction<boolean>>;
-  tourMode?: string;
-  visitedGhats?: number[];
   setCanPlayAudio: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
@@ -122,6 +167,7 @@ export default function InteractiveMap({
   setCanPlayAudio,
 }: InteractiveMapProps) {
   const mapRef = useRef<L.Map>(null);
+  const API_BASE = import.meta.env.VITE_API_URL;
 
   const savedCoords = (() => {
     const raw = localStorage.getItem("manualCoords");
@@ -134,6 +180,9 @@ export default function InteractiveMap({
   const [mapZoom, setMapZoom] = useState(savedCoords?.zoom || 18);
   const [mapType, setMapType] = useState<"streets" | "satellite">("streets");
   const [userLocation, setUserLocation] = useState<{ latitude: number; longitude: number } | null>(null);
+  const [activeLocation, setActiveLocation] = useState<{ lat: number; lng: number } | null>(
+    savedCoords ? { lat: savedCoords.lat, lng: savedCoords.lng } : null
+  );
   const [highlightedGhatId, setHighlightedGhatId] = useState<number | null>(null);
   const [activeGhatId, setActiveGhatId] = useState<number | null>(null);
   const [visitedGhats, setVisitedGhats] = useState<number[]>(() => {
@@ -142,7 +191,6 @@ export default function InteractiveMap({
   });
   const [followUser, setFollowUser] = useState(true);
   const [visitedCount, setVisitedCount] = useState(visitedGhats.length);
-const API_BASE = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
     localStorage.setItem("visitedGhats", JSON.stringify(visitedGhats));
@@ -169,7 +217,7 @@ const API_BASE = import.meta.env.VITE_API_URL;
   const getVisitedStatus = (ghatId: number) =>
     visitedGhats.includes(ghatId) || userProgress.find((p) => p.ghatId === ghatId)?.visited || false;
 
-  // ✅ Circle-based location processing
+  // --- Process Location ---
   const processLocation = (
     lat: number,
     lng: number,
@@ -177,52 +225,42 @@ const API_BASE = import.meta.env.VITE_API_URL;
   ) => {
     if (!ghats.length) return;
 
-    let matchedGhat: Ghat | undefined;
-
-    matchedGhat = ghats.find(
+    const matchedGhat = ghats.find(
       (g) =>
         g.latitude &&
         g.longitude &&
         isInsideCircle(lat, lng, g.latitude, g.longitude, DEFAULT_RADIUS)
     );
 
-    if (!matchedGhat) {
-      toast({
-        title: opts.source === "manual" ? "❌ Not Found" : "⚠️ Warning",
-        description:
-          opts.source === "manual"
-            ? "No ghat near the entered coordinates."
-            : "Outside sacred ghat area!",
-        variant: "destructive",
-        duration: 5000,
-      });
-      setCanPlayAudio(false);
+    if (matchedGhat) {
+      if (activeGhatId !== matchedGhat.id) {
+        setHighlightedGhatId(matchedGhat.id);
+        setActiveGhatId(matchedGhat.id);
+        onGhatSelect(matchedGhat);
+        if (opts.source === "gps") markGhatVisited(matchedGhat.id);
+        setCanPlayAudio(true);
+        const area = getCircleArea(DEFAULT_RADIUS);
+        toast({
+          title: "✅ Success",
+          description: `Entered ${matchedGhat.name} Approx area: ${Math.round(area)} m²`,
+          variant: "default",
+          duration: 5000,
+        });
+      }
+      setActiveLocation({ lat: matchedGhat.latitude, lng: matchedGhat.longitude });
+    } else {
       setHighlightedGhatId(null);
       setActiveGhatId(null);
-      return;
-    }
-
-    if (activeGhatId !== matchedGhat.id) {
-      setHighlightedGhatId(matchedGhat.id);
-      setActiveGhatId(matchedGhat.id);
-      onGhatSelect(matchedGhat);
-      if (opts.source === "gps") {
-        markGhatVisited(matchedGhat.id);
+      setCanPlayAudio(false);
+      if (userLocation) setActiveLocation({ lat: userLocation.latitude, lng: userLocation.longitude });
+      if (opts.source === "manual") {
+        toast({
+          title: "❌ Not Found",
+          description: "No ghat near the entered coordinates.",
+          variant: "destructive",
+          duration: 5000,
+        });
       }
-      setCanPlayAudio(true);
-      const area = getCircleArea(DEFAULT_RADIUS);
-      toast({
-        title: "✅ Success",
-        description: `Entered ${matchedGhat.name} Approx area: ${Math.round(area)} m²`,
-        variant: "default",
-        duration: 5000,
-      });
-
-      window.dispatchEvent(
-        new CustomEvent("autoPlayGhatAudio", {
-          detail: { lat, lon: lng, forcePlay: opts.source === "manual" },
-        })
-      );
     }
 
     setMapCenter([lat, lng]);
@@ -230,7 +268,7 @@ const API_BASE = import.meta.env.VITE_API_URL;
     localStorage.setItem("manualCoords", JSON.stringify({ lat, lng, zoom: 16 }));
   };
 
-  // Manual / saved location effect
+  // Manual / saved location
   useEffect(() => {
     if (manualLocation) processLocation(manualLocation.lat, manualLocation.lng, { source: "manual" });
     else if (savedCoords) processLocation(savedCoords.lat, savedCoords.lng, { source: "manual" });
@@ -243,6 +281,11 @@ const API_BASE = import.meta.env.VITE_API_URL;
       (pos) => {
         const { latitude, longitude } = pos.coords;
         setUserLocation({ latitude, longitude });
+        if (!activeGhatId) {
+          setActiveLocation({ lat: latitude, lng: longitude });
+          setMapCenter([latitude, longitude]);
+          setMapZoom(16);
+        }
         if (!manualLocation && !selectedGhat && followUser) {
           processLocation(latitude, longitude, { source: "gps" });
         }
@@ -251,7 +294,7 @@ const API_BASE = import.meta.env.VITE_API_URL;
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
     );
     return () => navigator.geolocation.clearWatch(watcher);
-  }, [manualLocation, selectedGhat, ghats, followUser]);
+  }, [manualLocation, selectedGhat, ghats, followUser, activeGhatId]);
 
   // Selected ghat focus
   useEffect(() => {
@@ -289,7 +332,6 @@ const API_BASE = import.meta.env.VITE_API_URL;
           >
             Street View
           </Button>
-
           <Button
             size="sm"
             variant={mapType === "satellite" ? "default" : "outline"}
@@ -307,16 +349,10 @@ const API_BASE = import.meta.env.VITE_API_URL;
           center={mapCenter}
           zoom={mapZoom}
           style={{ height: "400px", width: "100%" }}
-          ref={mapRef} // use ref to get map instance
-          whenReady={() => {
-            if (mapRef.current) {
-              console.log("Map ready", mapRef.current);
-            }
-          }}
-
+          ref={mapRef}
         >
           <TileLayer
-            key={mapType} // this forces React Leaflet to reload the layer when mapType changes
+            key={mapType}
             url={
               mapType === "satellite"
                 ? "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
@@ -329,6 +365,7 @@ const API_BASE = import.meta.env.VITE_API_URL;
             }
           />
           <MapUpdater center={mapCenter} zoom={mapZoom} followUser={followUser} />
+
           {ghats.map((ghat) => {
             if (!ghat.latitude || !ghat.longitude) return null;
             const isVisited = getVisitedStatus(ghat.id);
@@ -342,7 +379,6 @@ const API_BASE = import.meta.env.VITE_API_URL;
                 icon={createCustomIcon(isVisited, isSelected, isHighlighted)}
                 eventHandlers={{
                   click: () => {
-                    // 🔥 Directly use processLocation so toast + audio autoplay works
                     processLocation(ghat.latitude!, ghat.longitude!, { source: "manual" });
                   },
                 }}
@@ -354,7 +390,10 @@ const API_BASE = import.meta.env.VITE_API_URL;
             );
           })}
 
-          {userLocation && <UserLocationMarker location={userLocation} />}
+          {/* Show active location */}
+          {activeLocation && !activeGhatId && (
+            <UserLocationMarker location={{ latitude: activeLocation.lat, longitude: activeLocation.lng }} />
+          )}
         </MapContainer>
 
         {/* Controls */}
