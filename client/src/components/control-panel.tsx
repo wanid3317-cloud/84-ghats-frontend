@@ -26,8 +26,8 @@ interface ControlPanelProps {
   setTourMode: (mode: string) => void;
   proximityRange: number;
   setProximityRange: (range: number) => void;
-  addManualLocation: (lat: number, lng: number) => void; 
-  latitude?: number | null; 
+  addManualLocation: (lat: number, lng: number) => void;
+  latitude?: number | null;
   longitude?: number | null;
 }
 
@@ -59,11 +59,12 @@ export default function ControlPanel({
 
   // Restore from localStorage on mount
   useEffect(() => {
-    if (savedCoords) {
-      setManualLat(savedCoords.lat.toString());
-      setManualLng(savedCoords.lng.toString());
+    if (savedCoords?.lat != null && savedCoords?.lng != null) {
+      setManualLat(savedCoords?.lat?.toString() || "");
+      setManualLng(savedCoords?.lng?.toString() || "");
     }
   }, []);
+
 
   const languages = [
     { value: "marathi", label: "Marathi" },
@@ -83,34 +84,18 @@ export default function ControlPanel({
     { value: "korean", label: "Korean" },
   ];
 
-  const tourModes = [
-    { value: "auto", label: "🤖 Auto GPS Trigger" },
-    { value: "manual", label: "👆 Manual Selection" },
-    { value: "guided", label: "🗺️ Guided Tour" },
-    { value: "custom", label: "⭐ Custom Route" },
-  ];
-
-  const proximityRanges = [
-    { value: 25, label: "25 meters" },
-    { value: 50, label: "50 meters" },
-    { value: 100, label: "100 meters" },
-    { value: 200, label: "200 meters" },
-  ];
-
   // Manual location handler
-const handleAddLocation = () => {
-  const lat = parseFloat(manualLat);
-  const lng = parseFloat(manualLng);
+  const handleAddLocation = () => {
+    const lat = parseFloat(manualLat);
+    const lng = parseFloat(manualLng);
 
-  if (!isNaN(lat) && !isNaN(lng)) {
-    localStorage.setItem("manualCoords", JSON.stringify({ lat, lng, zoom: 16 }));
-    addManualLocation(lat, lng); // ✅ update parent
-  } else {
-    alert("Please enter valid latitude and longitude values.");
-  }
-};
-
-
+    if (!isNaN(lat) && !isNaN(lng)) {
+      localStorage.setItem("manualCoords", JSON.stringify({ lat, lng, zoom: 16 }));
+      addManualLocation(lat, lng);
+    } else {
+      alert("Please enter valid latitude and longitude values.");
+    }
+  };
 
   // const handleAddLocation = () => {
   //   const lat = parseFloat(manualLat);
@@ -134,17 +119,17 @@ const handleAddLocation = () => {
   // };
 
   // Reset function
- const handleReset = () => {
-  localStorage.removeItem("visitedGhats");
-  localStorage.removeItem("manualCoords");
-  setManualLat("");
-  setManualLng("");
+  const handleReset = () => {
+    localStorage.removeItem("visitedGhats");
+    localStorage.removeItem("manualCoords");
+    setManualLat("");
+    setManualLng("");
 
-  // 🔑 Tell parent to clear manualLocation
-  addManualLocation(NaN, NaN);
+    // 🔑 Tell parent to clear manualLocation
+    addManualLocation(NaN, NaN);
 
-  alert("Progress reset!");
-};
+    alert("Progress reset!");
+  };
 
 
   return (
