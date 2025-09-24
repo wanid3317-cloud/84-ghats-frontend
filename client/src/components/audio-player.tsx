@@ -21,7 +21,43 @@ import {
 } from "@/components/ui/select";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
-import { Ghat } from "@shared/schema";
+import { GeoJsonObject } from "geojson";
+
+export interface Ghat {
+  id: number;
+  name: string;
+  hindiName: string;
+  description: string;
+  latitude: number;
+  longitude: number;
+  cloudUrl?: string | null;
+  imageUrl?: string | null;
+  category: string;
+  significance?: string | null;
+  timings?: string | null;
+  accessibility?: string | null;
+  nearbyAttractions?: string[] | null;
+  boundary?: GeoJsonObject | null;
+  area?: number | null;
+  location?: string | null;
+  audio_mr?: string | null;
+  audio_en?: string | null;
+  audio_hi?: string | null;
+  audio_gu?: string | null;
+  audio_ta?: string | null;
+  audio_te?: string | null;
+  audio_kn?: string | null;
+  audio_ml?: string | null;
+  audio_or?: string | null;
+  audio_ur?: string | null;
+  audio_fr?: string | null;
+  audio_de?: string | null;
+  audio_es?: string | null;
+  audio_ja?: string | null;
+  audio_ko?: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
 
 interface AudioPlayerProps {
   selectedGhat?: Ghat | null;
@@ -90,30 +126,33 @@ export default function AudioPlayer({
     }
   }, [currentTime, onProgress]);
 
-  useEffect(() => {
-    if (!selectedGhat?.imageUrl) {
-      setImages([]);
-      return;
-    }
+useEffect(() => {
+  if (!selectedGhat?.imageUrl) {
+    setImages([]);
+    return;
+  }
 
-    let imgs: string[] = [];
+  let imgs: string[] = [];
 
-    if (Array.isArray(selectedGhat.imageUrl)) {
-      imgs = selectedGhat.imageUrl;
-    } else if (typeof selectedGhat.imageUrl === "string") {
-      let str = selectedGhat.imageUrl.trim();
-      str = str.replace(/^\{\s*/, "").replace(/\s*\}$/, "");
-      imgs = str.split(",").map(s => s.trim().replace(/^"+|"+$/g, ""));
-    }
+  if (Array.isArray(selectedGhat.imageUrl)) {
+    imgs = selectedGhat.imageUrl;
+  } else if (typeof selectedGhat.imageUrl === "string") {
+    const str = selectedGhat.imageUrl
+      .replace(/^\s*\[|\]\s*$/g, "") // remove brackets
+      .split(",") // split by comma
+      .map(s => s.trim().replace(/^"+|"+$/g, "")) // remove extra quotes
+      .filter(Boolean);
 
-    const parsedImages = imgs
-      .filter(Boolean)
-      .map(url => ({
-        url,
-        fileName: url.split("/").pop() || url
-      }));
-    setImages(parsedImages);
-  }, [selectedGhat]);
+    imgs = str;
+  }
+
+  const parsedImages = imgs.map(url => ({
+    url,
+    fileName: url.split("/").pop() || url
+  }));
+
+  setImages(parsedImages);
+}, [selectedGhat]);
 
   const [emblaRef] = useEmblaCarousel(
     { loop: true },
