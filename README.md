@@ -1,4 +1,4 @@
-# DataNexus - Varanasi Ghats GPS Audio Guide
+# Varanasi Ghats GPS Audio Guide
 
 A comprehensive GPS-enabled audio guide application for exploring the 84 sacred ghats of Varanasi, integrated with PostgreSQL database.
 
@@ -105,21 +105,22 @@ The application will be available at http://localhost:5000
 ## Project Structure
 
 ```
-datanexus/
-├── client/              # Frontend React application
-│   ├── src/
-│   │   ├── components/  # React components
-│   │   ├── pages/       # Page components
-│   │   ├── hooks/       # Custom React hooks
-│   │   └── lib/         # Utilities and helpers
-├── server/              # Backend Express server
-│   ├── routes.ts        # API routes
-│   ├── storage.ts       # Storage interface
-│   ├── db.ts           # Database connection
-│   └── db-storage.ts   # Database implementation
-├── shared/             # Shared types and schemas
-│   └── schema.ts       # Database schema definitions
-└── migrations/         # Database migrations
+frontend/
+├── src/
+│   ├── components/      # React components (UI elements, maps, audio player, etc.)
+│   ├── pages/           # Page components (home, ghat details, admin)
+│   ├── hooks/           # Custom React hooks (GPS, audio, offline, etc.)
+│   ├── lib/             # Utilities and helpers (API client, TTS, audio API, etc.)
+│   ├── data/            # Static data files (ghat polygons, guided tour order)
+│   ├── assets/          # Static assets (images, logos)
+│   ├── App.tsx          # Main app component with routing
+│   ├── main.tsx         # App entry point
+│   └── index.css        # Global styles
+├── drizzle.config.ts    # Database configuration
+├── package.json         # Dependencies and scripts
+├── vite.config.ts       # Vite build configuration
+├── tailwind.config.ts   # Tailwind CSS configuration
+└── tsconfig.json        # TypeScript configuration
 ```
 
 ## Available Routes
